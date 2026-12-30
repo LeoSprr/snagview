@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>snagview — Local UI Stress Tester</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <header class="studio-header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-mark"></span>
+        <span>snagview</span>
+      </div>
+      <div class="target-pill" id="target-label">Loading target…</div>
+      <span class="example-badge hidden" id="example-badge">Example data</span>
+    </div>
+
+    <div class="header-center">
+      <div class="segmented" role="group" aria-label="Layout mode">
+        <button class="seg-btn active" id="btn-split" data-layout="split">Split views</button>
+        <button class="seg-btn" id="btn-desktop" data-layout="desktop">Desktop</button>
+        <button class="seg-btn" id="btn-tablet" data-layout="tablet">Tablet</button>
+        <button class="seg-btn" id="btn-mobile" data-layout="mobile">Mobile</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Fix comparison">
+        <button class="seg-btn" id="btn-before">Before</button>
+        <button class="seg-btn active" id="btn-after">After</button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button class="tool-btn" id="btn-pin-mode" title="Click inside any viewport to leave a feedback pin">
+        Pin feedback
+      </button>
+      <button class="primary-btn" id="btn-export">Export report</button>
+    </div>
+  </header>
+
+  <div class="studio-body">
+    <aside class="panel panel-left">
+      <div class="panel-section">
+        <div class="section-head">
+          <h2>Stress scenarios</h2>
+          <button class="link-btn" id="btn-reset">Reset all</button>
+        </div>
+
+        <label class="toggle-row">
+          <div>
+            <div class="toggle-title">Long text</div>
+            <div class="toggle-sub">Expand copy +45–75% (pseudolocalization)</div>
+          </div>
+          <input type="checkbox" id="toggle-long-text" />
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <div class="toggle-title">Right to left</div>
+            <div class="toggle-sub">Mirror layout with dir="rtl"</div>
+          </div>
+          <input type="checkbox" id="toggle-rtl" />
+        </label>
+
+        <div class="control-block">
+          <div class="toggle-title">Larger text</div>
+          <div class="toggle-sub">Simulate browser text zoom</div>
+          <div class="pill-group" id="scale-group">
+            <button class="pill-btn active" data-scale="100">100%</button>
+            <button class="pill-btn" data-scale="150">150%</button>
+            <button class="pill-btn" data-scale="200">200%</button>
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <div>
+            <div class="toggle-title">Missing images</div>
+            <div class="toggle-sub">Break image sources to inspect fallbacks</div>
+          </div>
+          <input type="checkbox" id="toggle-missing-images" />
+        </label>
+
+        <div class="control-block">
+          <div class="toggle-title">Color vision</div>
+          <div class="toggle-sub">SVG color-deficiency simulation</div>
+          <select id="select-color-vision" class="select-input">
+            <option value="none">Default (trichromatic)</option>
+            <option value="deuteranopia">Deuteranopia (red-green)</option>
+            <option value="protanopia">Protanopia (red-blind)</option>
+            <option value="tritanopia">Tritanopia (blue-yellow)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-head">
+          <h2>Drop HTML file</h2>
+        </div>
+        <div class="dropzone" id="dropzone">
+          Drop any <code>.html</code> file here to stress-test locally
+          <input type="file" id="file-input" accept=".html,.htm" hidden />
+        </div>
+      </div>
+
+      <div class="panel-section note-section">
+        <p class="small-note">
+          Source files are never modified. Previewed CSS fixes are 100% reversible.
+          Contrast on gradients or background images is reported as unchecked instead of guessed.
+        </p>
+      </div>
+    </aside>
+
+    <main class="stage" id="stage" data-layout="split">
+      <div class="viewport-card" data-viewport="desktop">
+        <div class="vp-bar">
+          <span class="vp-name">Desktop</span>
+          <span class="vp-dims">1280 × 800</span>
+          <span class="vp-count" id="count-desktop">0 snags</span>
+        </div>
+        <div class="vp-frame-wrap" data-w="1280" data-h="800">
+          <iframe id="frame-desktop" src="/target/" title="Desktop 1280px preview"></iframe>
+        </div>
+      </div>
+
+      <div class="viewport-card" data-viewport="tablet">
+        <div class="vp-bar">
+          <span class="vp-name">Tablet</span>
+          <span class="vp-dims">768 × 900</span>
+          <span class="vp-count" id="count-tablet">0 snags</span>
+        </div>
+        <div class="vp-frame-wrap" data-w="768" data-h="900">
+          <iframe id="frame-tablet" src="/target/" title="Tablet 768px preview"></iframe>
+        </div>
+      </div>
+
+      <div class="viewport-card" data-viewport="mobile">
+        <div class="vp-bar">
+          <span class="vp-name">Mobile</span>
+          <span class="vp-dims">375 × 812</span>
+          <span class="vp-count" id="count-mobile">0 snags</span>
+        </div>
+        <div class="vp-frame-wrap" data-w="375" data-h="812">
+          <iframe id="frame-mobile" src="/target/" title="Mobile 375px preview"></iframe>
+        </div>
+      </div>
+    </main>
+
+    <aside class="panel panel-right">
+      <div class="panel-section findings-head">
+        <div class="section-head">
+          <h2>Findings <span class="badge-count" id="total-findings">0</span></h2>
+          <button class="link-btn" id="btn-apply-all">Try all fixes</button>
+        </div>
+        <div class="filter-row" id="filter-row">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="mobile">Mobile</button>
+          <button class="filter-chip" data-filter="tablet">Tablet</button>
+          <button class="filter-chip" data-filter="desktop">Desktop</button>
+        </div>
+      </div>
+
+      <div class="findings-list" id="findings-list">
+        <div class="empty-state">Inspecting viewports…</div>
+      </div>
+
+      <div class="panel-section pins-section">
+        <div class="section-head">
+          <h2>Feedback pins <span class="badge-count" id="total-pins">0</span></h2>
+          <button class="link-btn" id="btn-clear-pins">Clear</button>
+        </div>
+        <div class="pins-list" id="pins-list">
+          <div class="empty-state-sm">Click "Pin feedback" to comment on any element.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Export modal -->
+  <div class="modal-backdrop hidden" id="export-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Export agent-ready report</h3>
+        <button class="icon-close" id="btn-close-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="markdown">Markdown report</button>
+        <button class="tab-btn" data-tab="fixesCss">snagview-fixes.css</button>
+        <button class="tab-btn" data-tab="json">JSON</button>
+      </div>
+      <textarea id="export-preview" class="export-textarea" readonly></textarea>
+      <div class="modal-foot">
+        <button class="tool-btn" id="btn-copy-export">Copy to clipboard</button>
+        <button class="primary-btn" id="btn-download-export">Download file</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pin comment prompt modal -->
+  <div class="modal-backdrop hidden" id="pin-modal">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h3>Add feedback pin</h3>
+        <button class="icon-close" id="btn-close-pin" aria-label="Close">✕</button>
+      </div>
+      <div class="pin-target-info" id="pin-target-info"></div>
+      <input type="text" id="pin-comment-input" class="text-input" placeholder="e.g. Too small on mobile" />
+      <div class="modal-foot">
+        <button class="tool-btn" id="btn-cancel-pin">Cancel</button>
+        <button class="primary-btn" id="btn-save-pin">Save pin</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

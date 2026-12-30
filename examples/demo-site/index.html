@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RelayOps — Beta Workspace (Example data)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+      background: #f8f9fb;
+      color: #14181f;
+      line-height: 1.5;
+    }
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #2563eb;
+    }
+    .example-pill {
+      font-size: 11px;
+      font-weight: 500;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      white-space: nowrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .cta-btn {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    .hero h1 {
+      font-size: 30px;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .hero-sub {
+      /* Deliberate low-contrast bug (~2.15:1 on #f8f9fb) */
+      color: #a6adb8;
+      background: #f8f9fb;
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .secondary-btn {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .hero-preview {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .hero-preview img {
+      width: 100%;
+      height: 148px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      /* Deliberate clipping bug when text expands or scales */
+      white-space: nowrap;
+      overflow: hidden;
+      max-width: 210px;
+    }
+    .status-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status-ok { background: #dcfce7; color: #166534; }
+    .status-warn { background: #fee2e2; color: #991b1b; }
+    .card-body {
+      font-size: 13.5px;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .meta-muted {
+      /* Deliberate low-contrast metadata */
+      font-size: 12px;
+      color: #aeb4bf;
+      background: #ffffff;
+    }
+    .icon-btn {
+      /* Deliberate small tap target (18x18 px < 24x24 px) */
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #334155;
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .member-row {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .member-name {
+      font-weight: 600;
+      font-size: 14px;
+      /* Deliberate fixed-width horizontal overflow trigger under long text */
+      width: 310px;
+      white-space: nowrap;
+    }
+    .member-role {
+      font-size: 12.5px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>RelayOps</span>
+      <span class="example-pill">Example data</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#releases">Releases</a>
+      <a href="#checks">Checks</a>
+      <a href="#team">Team</a>
+      <button class="cta-btn" id="deploy-btn">Ship beta</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Ship release notes without breaking mobile layouts</h1>
+        <p class="hero-sub">
+          Track beta sign-offs, visual checks, and localization readiness across every screen before launch day.
+        </p>
+        <div class="hero-actions">
+          <button class="cta-btn" id="start-check">Run pre-flight</button>
+          <button class="secondary-btn" id="invite-testers">Invite beta testers</button>
+        </div>
+      </div>
+      <div class="hero-preview">
+        <img
+          id="hero-chart-img"
+          alt="Release velocity preview chart"
+          src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 160'%3E%3Crect width='420' height='160' fill='%23eff6ff'/%3E%3Cpath d='M24 128 L96 102 L168 112 L240 68 L312 76 L392 34' fill='none' stroke='%232563eb' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='240' cy='68' r='5' fill='%232563eb'/%3E%3Ccircle cx='392' cy='34' r='5' fill='%232563eb'/%3E%3Crect x='24' y='18' width='110' height='12' rx='6' fill='%23bfdbfe'/%3E%3C/svg%3E"
+        />
+        <div class="card-footer">
+          <span class="meta-muted">Updated 4 minutes ago · Example data</span>
+          <button class="icon-btn" id="refresh-preview" title="Refresh preview">↻</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" id="checks">
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="card-checkout">Checkout billing summary</h2>
+          <span class="status-pill status-ok">Healthy</span>
+        </div>
+        <p class="card-body">Invoice totals, tax lines, and discount codes verified for English copy.</p>
+        <div class="card-footer">
+          <span class="meta-muted">Owner: Hannah Lind</span>
+          <button class="icon-btn" id="pin-checkout" title="Inspect card">⋯</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="card-onboarding">Workspace onboarding flow</h2>
+          <span class="status-pill status-warn">Blocked</span>
+        </div>
+        <p class="card-body">Invite form and role picker need review on narrow mobile viewports.</p>
+        <div class="card-footer">
+          <span class="meta-muted">Owner: Tomas Berg</span>
+          <button class="icon-btn" id="pin-onboarding" title="Inspect card">⋯</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="card-alerts">Webhook alert preferences</h2>
+          <span class="status-pill status-ok">Healthy</span>
+        </div>
+        <p class="card-body">Digest schedule and channel routing for staging incidents.</p>
+        <div class="card-footer">
+          <span class="meta-muted">Owner: Nora Ek</span>
+          <button class="icon-btn" id="pin-alerts" title="Inspect card">⋯</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="member-row" id="team">
+      <div>
+        <div class="member-name" id="lead-reviewer">Astrid Holmberg — Release Reviewer</div>
+        <div class="member-role">Signs off on responsive layout &amp; localization checks</div>
+      </div>
+      <button class="secondary-btn" id="approve-btn">Approve build</button>
+    </section>
+  </main>
+</body>
+</html>
